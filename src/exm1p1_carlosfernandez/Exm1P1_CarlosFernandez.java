@@ -45,6 +45,8 @@ public class Exm1P1_CarlosFernandez {
                     }//FIN del else 
                     
                    
+                    System.out.println("Su cadena Binaria es : "+CadenaIngresada +" Decimal-> "+BinarioADecimal(CadenaIngresada) );
+                   
                 }//FIN del Case 1
                 case 2 -> {
                     System.out.println("Ingrese la cadena principal: ");
@@ -113,10 +115,34 @@ public class Exm1P1_CarlosFernandez {
         
     }// FIN Del metodo Menu 
     
-//    public static int BinarioADecimal(String cadena){
-//        for (int i =cadena.length()-1 ; i >= 0; i--) {
+    public static int BinarioADecimal(String cadena){
+        int Decimal = 0;
+        int Potencia = 1;// SI siempre comenzamos en la posicion 0 cualquier numero elevado a la 0 es 1
+        
+        for (int i = cadena.length()-1 ; i >= 0; i--) {// La leemos de atras hacia adelante para poder seguir el patron 
+            char c = cadena.charAt(i);
+            if (c=='1') {
+                Decimal += Potencia;
+            }
+            Potencia *=2;
+            
+        }//
+        return Decimal;
+        
+        
+    }
+//
+//    public static boolean ContainsManual (String TextoCompleto, String Buscar){
+//        
+//        if (Buscar.length() > TextoCompleto.length()) {
+//            return false;
+//        }
+//        
+//        for (int i = 0; i < 10; i++) {
 //            
-//        }//
+//        }
+//        
 //    }
+
     
 }// FIN de la clase 
